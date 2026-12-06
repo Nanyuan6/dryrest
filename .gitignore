@@ -1,0 +1,18 @@
+# Binaries
+bin/
+*.exe
+
+# Local smoke-test artifacts (repo, passwords, sandbox)
+.smoke/
+
+# Go
+*.test
+*.out
+vendor/
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

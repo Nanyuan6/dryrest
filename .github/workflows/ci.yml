@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Vet
+        run: go vet ./...
+      - name: Test
+        run: go test -count=1 ./...
+      - name: Build
+        run: go build -ldflags "-s -w -X dryrest/core.Version=${{ github.ref_name }}" -o dryrest${{ runner.os == 'Windows' && '.exe' || '' }} ./cmd/dryrest
+
+  smoke:
+    # End-to-end against a real restic repository on Linux.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Install restic
+        run: sudo apt-get update && sudo apt-get install -y restic
+      - name: Build dryrest
+        run: go build -o /usr/local/bin/dryrest ./cmd/dryrest
+      - name: Seed repo and drill
+        run: |
+          set -e
+          mkdir -p ~/data/docs ~/data/code
+          echo "note one" > ~/data/docs/a.txt
+          echo "note two" > ~/data/docs/b.txt
+          printf 'package main\nfunc main(){}\n' > ~/data/code/main.go
+          head -c 2048 /dev/urandom > ~/data/blob.bin
+          export RESTIC_REPOSITORY=~/smoke-repo
+          export RESTIC_PASSWORD_FILE=~/pw
+          echo smokepw > ~/pw
+          restic init
+          restic backup ~/data
+          dryrest check -n 4 -m 24h
+          dryrest drill -n 4 --keep-sandbox
+          dryrest status
