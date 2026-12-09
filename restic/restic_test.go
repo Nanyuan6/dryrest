@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"dryrest/core"
+	"github.com/Nanyuan6/dryrest/core"
 )
 
 // fakeRunner replays canned outputs per subcommand.

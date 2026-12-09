@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"dryrest/core"
+	"github.com/Nanyuan6/dryrest/core"
 )
 
 // Runner abstracts the restic binary so tests can fake process output.

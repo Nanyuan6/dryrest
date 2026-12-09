@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"dryrest/core"
-	"dryrest/restic"
+	"github.com/Nanyuan6/dryrest/core"
+	"github.com/Nanyuan6/dryrest/restic"
 )
 
 const usage = `dryrest — fire drills for your backups.

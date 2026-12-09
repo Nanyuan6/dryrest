@@ -9,7 +9,7 @@ package core
 import "time"
 
 // Version is the version of dryrest that produced a report.
-// It is set at build time via -ldflags "-X dryrest/core.Version=...".
+// It is set at build time via -ldflags "-X github.com/Nanyuan6/dryrest/core.Version=...".
 var Version = "dev"
 
 // RepositoryKind identifies a backup tool.

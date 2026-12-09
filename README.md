@@ -45,7 +45,7 @@ dryrest is the scheduled fire alarm for exactly that:
 Grab a binary from [releases], or build from source (Go ≥ 1.24, zero third-party dependencies — `go build` works fully offline):
 
 ```sh
-go build -ldflags "-s -w -X dryrest/core.Version=$(git describe --tags)" -o dryrest ./cmd/dryrest
+go build -ldflags "-s -w -X github.com/Nanyuan6/dryrest/core.Version=$(git describe --tags)" -o dryrest ./cmd/dryrest
 ```
 
 You also need the `restic` binary on your `PATH` (dryrest drives it; it does
@@ -211,4 +211,4 @@ dryrest status               # 查看各仓库最近一次演习结论
 仓库适配器（borg、kopia……）——`core.Repository` 接口就是全部契约，
 `restic/` 目录是带测试的完整参考实现。
 
-[releases]: https://github.com/CHANGE_ME/dryrest/releases
+[releases]: https://github.com/Nanyuan6/dryrest/releases
